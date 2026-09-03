@@ -2,13 +2,39 @@ function _(el) {
     return document.getElementById(el)
 }
 
+// window.open() from a plain onclick is silently swallowed by popup blockers
+// on some browsers (mobile Safari in particular, with no visible warning at
+// all) even though it's fired directly from a real click. A synthetic click
+// on a real <a target="_blank"> is treated as an ordinary link click and
+// isn't blocked, so use that instead for anything that needs a new tab.
+function open_new_tab(url) {
+    var a = document.createElement('a');
+    a.href = url;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    return false;
+}
+
 // Toggles the mobile "Menu" dropdown (#m_menu_div). On the live site this
 // panel's visibility was flipped server-side on each std_sections form post
 // (see lib_js top_menu_no=0); this capture has no backend to do that, so the
 // Menu button is wired to a plain client-side show/hide instead.
+//
+// #home_menu_mobile (the standing "Register for the semester" link) sits
+// right below the dropdown in the DOM and stays visible on its own, so it
+// crowds the list the moment the dropdown opens. Hide it while open, restore
+// it when closed, rather than leaving the two stacked at once.
 function toggle_mobile_menu() {
     var m = _('m_menu_div');
-    m.style.display = (m.style.display === 'flex') ? 'none' : 'flex';
+    var open = m.style.display !== 'flex';
+    m.style.display = open ? 'flex' : 'none';
+
+    var reg = _('home_menu_mobile');
+    if (reg) reg.style.display = open ? 'none' : 'block';
+
     return false;
 }
 
