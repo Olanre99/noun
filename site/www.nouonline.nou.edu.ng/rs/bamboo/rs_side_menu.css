@@ -123,8 +123,15 @@ li ul li {
         display: none;
     }
     #m_menu_div {
+        display: flex;
+        flex-direction: column;
         background-color: #FFFFFF;
-        width: 70vw;
+        width: 100%;
+    }
+    #m_menu_div .data_line_child_home,
+    #m_menu_div .data_line_child_logout {
+        width: 100%;
+        margin-right: 0;
     }
     .mm2_button {
         text-align: left;

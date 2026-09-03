@@ -2,6 +2,16 @@ function _(el) {
     return document.getElementById(el)
 }
 
+// Toggles the mobile "Menu" dropdown (#m_menu_div). On the live site this
+// panel's visibility was flipped server-side on each std_sections form post
+// (see lib_js top_menu_no=0); this capture has no backend to do that, so the
+// Menu button is wired to a plain client-side show/hide instead.
+function toggle_mobile_menu() {
+    var m = _('m_menu_div');
+    m.style.display = (m.style.display === 'flex') ? 'none' : 'flex';
+    return false;
+}
+
 //mm no.,
 function lib_js(a, b, c, d) {
     if (a == '' && b == '' && d == 'welcome_student') {
