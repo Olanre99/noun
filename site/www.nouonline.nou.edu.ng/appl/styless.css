@@ -1,0 +1,882 @@
+body {
+    font-family: Arial, Helvetica, Verdana, sans-serif;
+    font-size: 0.85em;
+}
+
+div {
+    border-radius: 4px;
+}
+
+input[type=text],
+select {
+    width: 99.8%;
+    padding: 2px 0px 6px 0px;
+    text-indent: 8px;
+    border-radius: 5px;
+    height: 80%;
+    border: 1px solid #b6b6b6;
+    font-size: 13px;
+}
+
+input[type=file] {
+    width: 99.8%;
+    padding: 2px 0px 6px 0px;
+    text-indent: 8px;
+    border-radius: 5px;
+    height: 30px;
+    border: 1px solid #b6b6b6;
+    font-size: 13px;
+}
+
+input[type=email] {
+    width: 99.8%;
+    padding: 2px 0px 6px 0px;
+    text-indent: 8px;
+    border-radius: 5px;
+    height: 40px;
+    border: 1px solid #b6b6b6;
+    font-size: 13px;
+}
+
+input[type=textarea] {
+    width: 98%;
+    height: 100px;
+    padding: 6px 0px 6px 0px;
+    text-indent: 8px;
+    border-radius: 5px;
+    border: 1px solid #b6b6b6;
+    resize: none;
+}
+
+input[type=date] {
+    width: 99.8%;
+    padding: 0px 10px 0px 0px;
+    text-indent: 8px;
+    height: 21px;
+    border-radius: 5px;
+    border: 1px solid #b6b6b6
+}
+
+input[type=number] {
+    width: 99.8%;
+    padding: 2px 0px 6px 0px;
+    text-indent: 8px;
+    height: 80%;
+    border-radius: 5px;
+    border: 1px solid #b6b6b6
+}
+
+input[type=password] {
+    width: 99.8%;
+    padding: 2px 0px 6px 0px;
+    text-indent: 8px;
+    border-radius: 5px;
+    height: 80%;
+    border: 1px solid #b6b6b6
+}
+
+.button_container {
+    height: auto;
+    display: flex;
+    flex-flow: column;
+    justify-content: space-around;
+    margin: auto;
+    width: 30vw;
+}
+
+.button_container>div {
+    flex: 5%;
+    height: auto;
+    text-align: left;
+    height: 55px;
+    margin: 5px;
+    background-color: #FFFFFF;
+}
+
+.button,
+.login_button,
+.rec_pwd_button {
+    border: none;
+    color: black;
+    width: 100%;
+    padding-top: 12px;
+    padding-bottom: 12px;
+    height: 100%;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    line-height: 1.4;
+    background-color: #e7ffe7;
+    font-size: 13px;
+    cursor: pointer;
+    border-radius: 4px;
+    border-top: 1px solid #b6b6b6;
+}
+
+.dull_button {
+    border: none;
+    color: #949494;
+    width: 100%;
+    padding-top: 6px;
+    padding-bottom: 6px;
+    height: 100%;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    line-height: 1.4;
+    background-color: #eff5f0;
+    font-size: 13px;
+    cursor: not-allowed;
+    border-top: 1px solid #b6b6b6;
+    border-radius: 4px;
+}
+
+.button {
+    border: none;
+    color: black;
+    width: 100%;
+    padding-top: 12px;
+    padding-bottom: 12px;
+    height: 100%;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    line-height: 1.4;
+    background-color: #FFFFFF;
+    font-size: 13px;
+    cursor: pointer;
+    border-top: 1px solid #b6b6b6;
+    border-radius: 4px;
+}
+
+.appl_button {
+    border: none;
+    color: black;
+    width: 100%;
+    padding-top: 6px;
+    padding-bottom: 6px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    line-height: 1.4;
+    background-color: #FFFFFF;
+    font-size: 13px;
+    cursor: pointer;
+    border-top: 1px solid #b6b6b6;
+    border-radius: 0px;
+}
+
+.appl_button:hover {
+    background-color: #c6d9cb;
+}
+
+.login_button {
+    background-color: #4CAF50;
+    color: #FFFFFF;
+    /* color:4CAF50 */
+}
+
+.login_button:hover {
+    background-color: #FFFFFF;
+    color: #4CAF50;
+    box-shadow: 2px 2px 5px #ccc;
+}
+
+.login_button:active {
+    box-shadow: none;
+}
+
+.white_button {
+    background-color: #FFFFFF;
+    color: #4CAF50;
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+
+.white_button:hover {
+    background-color: #9be09d;
+    color: #FFFFFF;
+    border: none;
+}
+
+.white_button:active {
+    box-shadow: none;
+}
+
+.rec_pwd_button {
+    background-color: #FFFFFF;
+    color: 4CAF50
+}
+
+.rec_pwd_button:hover {
+    background-color: #FFFFFF;
+    color: #4CAF50;
+    box-shadow: 2px 2px 5px #ccc;
+}
+
+.rec_pwd_button:active {
+    box-shadow: none;
+}
+
+.button:hover {
+    background-color: #c6d9cb;
+}
+
+.info_buttonss {
+    float: right;
+    height: auto;
+    width: auto;
+    padding: 10px;
+    color: #ffa300;
+    border: 1px solid #ffa300;
+    background: #FFFFFF;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.info_buttonss:hover {
+    color: #ffa300;
+    border: 1px solid #ffffff;
+    background: #ffffff;
+    box-shadow: 2px 2px 4px 2px #726e41;
+}
+
+.info_buttonss:active {
+    color: #ffa300;
+    border: 1px solid #ffa300;
+    background: #ffffff;
+    box-shadow: none;
+}
+
+.info_b_buttonss {
+    float: right;
+    height: auto;
+    width: auto;
+    padding: 10px;
+    color: #105fa8;
+    border: 1px solid #105fa8;
+    background: #FFFFFF;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.info_b_buttonss:hover {
+    color: #105fa8;
+    border: 1px solid #ffffff;
+    background: #ffffff;
+    box-shadow: 2px 2px 4px 2px #726e41;
+}
+
+.info_b_buttonss:active {
+    color: #105fa8;
+    border: 1px solid #105fa8;
+    background: #ffffff;
+    box-shadow: none;
+}
+
+.f_info_buttonss {
+    float: right;
+    height: auto;
+    width: auto;
+    padding: 10px;
+    color: #ed7a7d;
+    border: 1px solid #ed7a7d;
+    background: #FFFFFF;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.f_info_buttonss:hover {
+    color: #ed7a7d;
+    border: 1px solid #ffffff;
+    background: #ffffff;
+    box-shadow: 2px 2px 4px 2px #726e41;
+}
+
+.f_info_buttonss:active {
+    color: #ed7a7d;
+    border: 1px solid #ed7a7d;
+    background: #ffffff;
+    box-shadow: none;
+}
+
+/* Customize the label (the container) */
+
+.chkbox_container {
+    display: block;
+    position: relative;
+    padding-left: 35px;
+    margin-top: 0px;
+    cursor: pointer;
+    height: 30px;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+
+/* Hide the browser's default checkbox */
+
+.chkbox_container input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+    height: 0;
+    width: 0;
+}
+
+/* Create a custom checkbox */
+
+.checkmark {
+    position: absolute;
+    top: 0px;
+    left: 0;
+    height: 25px;
+    width: 25px;
+    background-color: #FFFFFF;
+    border: 1px solid #249865;
+    border-radius: 8%;
+}
+
+.box_checkmark {
+    position: absolute;
+    top: 0px;
+    left: 0;
+    height: 25px;
+    width: 25px;
+    background-color: #FFFFFF;
+    border: 1px solid #249865;
+    border-radius: 15%;
+}
+
+.radio_checkmark {
+    position: absolute;
+    top: 0px;
+    left: 0;
+    height: 25px;
+    width: 25px;
+    background-color: #FFFFFF;
+    border: 1px solid #249865;
+    border-radius: 50%;
+}
+
+/* On mouse-over, add a grey background color */
+
+.chkbox_container:hover input~.checkmark {
+    background-color: #97e6c2;
+}
+
+/* When the checkbox is checked, add a green background */
+
+.chkbox_container input:checked~.checkmark {
+    background-color: #249865;
+}
+
+/* Create the checkmark/indicator (hidden when not checked) */
+
+.checkmark:after {
+    content: "";
+    position: absolute;
+    display: none;
+}
+
+/* Show the checkmark when checked */
+
+.chkbox_container input:checked~.checkmark:after {
+    display: block;
+}
+
+/* Style the checkmark/indicator */
+
+.chkbox_container .checkmark:after {
+    left: 9px;
+    top: 4px;
+    width: 5px;
+    height: 10px;
+    border: solid white;
+    border-width: 0 3px 3px 0;
+    -webkit-transform: rotate(45deg);
+    -ms-transform: rotate(45deg);
+    transform: rotate(45deg);
+}
+
+.center {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.smoke_scrn {
+    background: #ebebeb;
+    background: #deddddaa;
+    opacity: 0.8;
+    position: fixed;
+    padding: 0;
+    margin: 0;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-Index: -1;
+    display: none;
+}
+
+.top_most {
+    bacKground: #FFFFFF;
+    padding: 20px;
+    width: 480px;
+    font-size: 13px;
+    height: auto;
+    z-Index: 9;
+    display: none;
+    box-shadow: 2px 2px 8px 2px #726e41;
+}
+
+.talk_backs {
+    padding: 15px;
+    border: 1px solid;
+    border-left: 7px solid;
+    font-family: Arial, Helvetica, Verdana, sans-serif;
+}
+
+.talk_backs_logo {
+    background-position: 8px 8px;
+    background-size: 45px 55px;
+    background-repeat: no-repeat;
+}
+
+.informa_msg_content_caution_cls {
+    float: left;
+    width: 435px;
+    margin-top: 5px;
+    margin-left: 45px;
+    line-height: 1.5;
+    font-family: Arial, Helvetica, Verdana, sans-serif;
+}
+
+.informa_msg_icon {
+    float: left;
+    width: 45px;
+    width: 45px;
+    margin-top: 5px;
+    margin-left: 10px;
+}
+
+.buttons_yes {
+    color: #FFFFFF;
+    border: 1px solid #249865;
+    background: #249865;
+    cursor: pointer;
+    width: auto;
+    padding: 10px;
+    height: auto;
+    float: right;
+    border-radius: 4px;
+}
+
+.buttons_yes:hover {
+    color: #249865;
+    border: 1px solid #ffffff;
+    background: #ffffff;
+    box-shadow: 2px 2px 4px 2px #726e41;
+}
+
+.buttons_yes:active {
+    color: #249865;
+    border: 1px solid #249865;
+    background: #ffffff;
+    box-shadow: none;
+}
+
+.buttons_no {
+    color: #df1e23;
+    border: 1px solid #df1e23;
+    background: #FFFFFF;
+    cursor: pointer;
+    width: auto;
+    padding: 10px;
+    height: auto;
+    float: right;
+    border-radius: 4px;
+}
+
+.flat_buttons_no {
+    color: #df1e23;
+    border: 0px solid #df1e23;
+    background: #FFFFFF;
+    cursor: not-allowed;
+    width: auto;
+    padding: 10px;
+    height: auto;
+    float: right;
+    margin-right: 8px;
+}
+
+.buttons_no:hover {
+    color: #df1e23;
+    border: 1px solid #ffffff;
+    background: #ffffff;
+    box-shadow: 2px 2px 4px 2px #726e41;
+}
+
+.buttons_no:active {
+    color: #df1e23;
+    border: 1px solid #df1e23;
+    background: #ffffff;
+    box-shadow: none;
+}
+
+.appl_container {
+    display: flex;
+    width: 99vw;
+    flex-flow: row nowrap;
+    margin: auto;
+    height: 97vh;
+}
+
+.appl_container>div {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    z-index: 1;
+    margin: 5px;
+}
+
+#full_logo {
+    display: block;
+}
+
+#less_logo {
+    display: none;
+}
+
+.appl_left_div {
+    flex: 15%;
+    height: 96.6vh;
+    background-color: #ffffff;
+}
+
+.appl_right_div {
+    flex: 85%;
+    /* height:96.6vh; */
+    height: 100%;
+}
+
+.appl_far_right_div {
+    flex: 13%;
+    height: 96.6vh;
+}
+
+.appl_left_child_div {
+    height: auto;
+    line-height: 1.8;
+    padding: 3px;
+    text-align: center;
+    margin-top: 5px;
+}
+
+#left_hmo_div {
+    display: block;
+}
+
+.right_hmo_div {
+    display: none;
+}
+
+.appl_left_child_btn_div {
+    height: auto;
+    padding: 0px;
+    text-align: center;
+    margin-top: 0px;
+}
+
+.appl_left_child_logo_div {
+    height: 110px;
+    background-color: #FFFFFF;
+    /* background-image: url('./img/left_side_logo.png');
+    background-image: url('<?php echo BASE_FILE_NAME_FOR_IMG; ?>left_side_logo.png');
+    background-image: url('/appl/img/left_side_logo.png');
+    background-position:center 8px;
+    background-size: 90px 90%;
+    background-repeat: no-repeat;*/
+    margin-top: 0px;
+    margin-bottom: 10px;
+    text-align: center;
+    z-index: 1;
+}
+
+.data_line {
+    flex-flow: row nowrap;
+    background-color: #ffffff;
+}
+
+.data_line>div {
+    margin: 0px;
+    text-align: left;
+    line-height: 1.5;
+    height: auto;
+}
+
+.menu_sm_scrn {
+    display: none;
+}
+
+.data_line_child_edu_cat {
+    text-align: left;
+}
+
+.data_line_child_logout,
+.data_line_child_home {
+    width: 15%;
+}
+
+.data_line_child_home {
+    margin-right: 5px;
+}
+
+.data_line_logout {
+    width: 98%;
+    margin: auto;
+    padding: 5px;
+}
+
+.remita_logo_img {
+    width: 50%;
+}
+
+.count_down_div {
+    display: none;
+    border-radius: 2px;
+    float: left;
+    width: auto;
+    padding: 0px;
+    text-align: left;
+    color: #e31e24;
+}
+
+.inlin_message_color {
+    background-color: #fdf0bf;
+    font-size: 1.0em;
+    line-height: 1.4;
+    padding: 4px;
+    height: 98%;
+    margin: 2px;
+}
+
+.calendar_grid {
+    flex-direction: row;
+    flex-flow: nowrap;
+    line-height: 1.4;
+    white-space: normal;
+    text-overflow: ellipsis;
+}
+
+.container_cover_in_nec {
+    width: 30vw;
+}
+
+#container_cover_in_chkps {
+    width: 30vw;
+}
+
+.side_menu {
+    margin-top: 10px;
+}
+
+.for_computer_screen {
+    display: flex;
+    flex-direction: column;
+}
+
+.for_mobile_screen {
+    display: none;
+}
+
+.adm_slip_cls {
+    width: 40%;
+}
+
+.submit_button_brown {
+    width: 98%;
+    margin-left: 0px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+    text-align: center;
+    color: #ffffff;
+    background-color: #e31e24;
+    border: 1px solid #e31e24;
+}
+
+.submit_button_brown:hover {
+    background-color: #ffffff;
+    color: #e31e24;
+    box-shadow: 3px 3px 8px #666666;
+    border: 1px solid #ffffff;
+}
+
+.submit_button_brown:active {
+    box-shadow: none;
+    border: 1px solid #d6e4de;
+}
+
+.submit_button_home {
+    margin-left: 1px;
+    padding: 12px;
+    text-align: center;
+    color: #FFFFFF;
+    margin-top: 0px;
+    background-color: #249865;
+    border: 1px solid #249865;
+}
+
+.submit_button_home:hover {
+    color: #249865;
+    background-color: #FFFFFF;
+    border: 1px solid #FFFFFF;
+    font-weight: bold;
+    box-shadow: 3px 3px 8px #666666;
+}
+
+.submit_button_home:active {
+    box-shadow: none;
+}
+
+#logo_pix {
+    width: 110px;
+    height: 130px;
+}
+
+.fit_content {
+    white-space: normal;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/*@keyframes announcement
+{
+    from {background-color: white;}
+    to {background-color: #ffffdf;}
+}
+
+
+#ann_div
+{
+    animation-name: announcement;
+    animation-iteration-count: 50;
+    animation-duration: 2s;
+}*/
+
+#see_docs_t_upload_div {
+    width: 30vw;
+}
+
+@media screen and (max-width: 800px) {
+    .button_container {
+        width: 90vw;
+    }
+    .appl_container {
+        flex-direction: column;
+        width: 94vw;
+        height: auto;
+    }
+    .data_line {
+        flex-flow: column wrap;
+    }
+    .data_line,
+    .data_line_child {
+        flex: 100%;
+    }
+    .data_line {
+        flex-direction: column;
+    }
+    .appl_left_div {
+        flex: 5%;
+    }
+    .appl_left_child_div {
+        height: auto;
+        line-height: normal;
+        margin-top: 0px;
+        padding: 3px;
+    }
+    #left_hmo_div {
+        display: none;
+    }
+    .right_hmo_div {
+        display: flex;
+        flex-direction: column;
+    }
+    .menu_sm_scrn {
+        display: block;
+    }
+    .top_most {
+        width: 310px;
+        box-shadow: 2px 2px 8px 2px #726e41;
+    }
+    .informa_msg_content_caution_cls {
+        width: 265px;
+    }
+    .appl_left_child_logo_div {
+        /*height:70px;*/
+        height: 110px;
+        /*display:block;
+        background-size: 15% 80%;
+        z-index: 1;*/
+    }
+    .button,
+    .login_button,
+    .rec_pwd_button {
+        width: 95%;
+    }
+    .data_line_child_edu_cat {
+        text-align: center;
+    }
+    .data_line_child_logout,
+    .data_line_child_home {
+        width: 100%;
+        margin: 10px;
+    }
+    .remita_logo_img {
+        width: 100%;
+    }
+    .appl_left_child_div_child {
+        font-size: 0.8em;
+        line-height: 1.7;
+    }
+    .data_line_logout {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .inlin_message_color {
+        line-height: 1.6;
+    }
+    .container_cover_in_nec {
+        width: 80vw;
+    }
+    #container_cover_in_chkps {
+        width: 80vw;
+    }
+    .for_computer_screen {
+        display: none;
+    }
+    .for_mobile_screen {
+        display: flex;
+    }
+    .side_menu {
+        margin-top: 5px;
+        margin-left: -1px;
+    }
+    .adm_slip_cls {
+        width: 90%;
+    }
+    #logo_pix {
+        /*width:20px;
+        height:30px;*/
+        width: 110px;
+        height: 130px;
+    }
+    #see_docs_t_upload_div {
+        width: 75vw;
+    }
+}

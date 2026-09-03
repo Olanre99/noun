@@ -1,0 +1,8 @@
+# Ad-blocker sources the capture swept in; nothing references them.
+browser-artifacts/
+
+# The original base64 blobs. build.mjs reads assets/images/, not assets/images/raw/.
+assets/images/raw/
+
+# Built on Vercel, not uploaded.
+dist/
