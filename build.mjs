@@ -65,6 +65,15 @@ html = html.replaceAll(/data:image\/[a-z]+;base64,([A-Za-z0-9+/=]+)/g, (_m, b64)
   return urls.get(sha);
 });
 
+// The page is served at "/" via a rewrite, so its own relative references
+// resolve against "/" and not against /rs/. "../appl/x" survives that by luck
+// (browsers clamp ".." at the root) but "./bamboo/x" does not: it becomes
+// /bamboo/x, and that is where three stylesheets and std_m_js.js went missing
+// on the first deploy, taking the grid layout with them. Root-absolute
+// references render the same at either URL.
+html = html.replaceAll('"../appl/', '"/appl/').replaceAll("'../appl/", "'/appl/");
+html = html.replaceAll('"./bamboo/', '"/rs/bamboo/').replaceAll("'./bamboo/", "'/rs/bamboo/");
+
 // The favicon's declared type came from the capture and disagrees with its bytes.
 html = html.replace('<link rel="icon" type="image/ico"', '<link rel="icon" type="image/png"');
 
@@ -79,13 +88,13 @@ await cp(join(root, 'assets', 'images', 'icon-home.png'), join(out, 'appl', 'img
 // requests per load. Drop the real icon at assets/images/submenu-icon.png and
 // the build serves that instead.
 const bullet = join(root, 'assets', 'images', 'submenu-icon.png');
-const bulletRef = "list-style: inside url('../appl/img/submenu_icon.png')";
+const bulletRef = /list-style: inside url\('[^']*submenu_icon\.png'\)/g;
 let bullets = 0;
 if (existsSync(bullet)) {
   await cp(bullet, join(out, 'appl', 'img', 'submenu_icon.png'));
 } else {
-  bullets = html.split(bulletRef).length - 1;
-  html = html.replaceAll(bulletRef, 'list-style: inside disc');
+  bullets = (html.match(bulletRef) ?? []).length;
+  html = html.replace(bulletRef, 'list-style: inside disc');
 }
 
 await Promise.all([...writes.values()].map(([p, b]) => writeFile(p, b)));
@@ -93,10 +102,28 @@ await writeFile(page, html);
 
 await writeFile(join(out, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
 
+// Resolve every reference the way a browser at "/" would, and fail the build if
+// one of them has nowhere to land. This is the check the first deploy needed.
+const refs = new Set();
+for (const m of html.matchAll(/(?:src|href)="([^"]+)"/g)) refs.add(m[1]);
+for (const m of html.matchAll(/url\('([^']+)'\)/g)) refs.add(m[1]);
+const missing = [];
+for (const ref of refs) {
+  if (/^(https?:|data:|mailto:|#)/.test(ref)) continue;
+  const path = decodeURIComponent(new URL(ref, 'https://deploy/').pathname);
+  if (!existsSync(join(out, path))) missing.push(`${ref}  ->  ${path}`);
+}
+if (missing.length) {
+  console.error('Unresolvable references when served at the deployed URL:');
+  for (const m of missing) console.error('  ' + m);
+  process.exit(1);
+}
+
 const kb = (n) => `${(n / 1024).toFixed(1)} KB`;
 console.log(`html   ${kb(before)} -> ${kb(Buffer.byteLength(html))}`);
 console.log(`images ${extracted} references -> ${writes.size} unique files in dist/img/`);
 console.log(`fixed  appl/img/home.png restored (9 broken references)`);
+console.log(`checked ${refs.size} references, all resolve at "/"`);
 console.log(bullets
   ? `fixed  submenu_icon.png absent; ${bullets} bullets fall back to disc`
   : `fixed  submenu_icon.png supplied from assets/images/submenu-icon.png`);

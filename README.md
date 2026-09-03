@@ -85,6 +85,15 @@ touched; every change happens on the way into `dist/`:
   load resolving to 404s (see Notes).
 - **`/` rewrites to `/rs/welcome_student.html`**, giving the deployment a real
   entry point without moving the file out of its captured path.
+- **Asset references are rewritten root-absolute.** Serving the page at `/`
+  changes what its own relative references resolve to: `./bamboo/rs_1.css`
+  becomes `/bamboo/rs_1.css` rather than `/rs/bamboo/rs_1.css`. That silently
+  404s three stylesheets and `std_m_js.js` — the grid layout goes with them and
+  the calendar collapses into a single stacked column. `../appl/` and
+  `./bamboo/` are made absolute so the page renders the same at `/` and at its
+  captured path.
+- **The build fails if any reference cannot be resolved** from the deployed
+  URL, which is what keeps the above from happening again.
 - **`browser-artifacts/` and `assets/images/raw/` are excluded** from the
   upload via `.vercelignore`.
 
