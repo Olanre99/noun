@@ -14,8 +14,8 @@
 //      to 404 on 38 requests per page load.
 
 import { createHash } from 'node:crypto';
-import { existsSync } from 'node:fs';
-import { cp, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { existsSync, readFileSync } from 'node:fs';
+import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
@@ -33,15 +33,25 @@ const sniff = (buf) => {
   return 'bin';
 };
 
-// The decoded blobs are the same images already sitting in assets/images/, so
-// borrow those filenames — /img/icon-home.a1b2c3d4.png beats /img/a1b2c3d4.png
-// when you are staring at a network panel wondering what failed to load.
-const known = new Map();
-for (const entry of await readdir(join(root, 'assets', 'images'), { withFileTypes: true })) {
-  if (!entry.isFile()) continue;
-  const bytes = await readFile(join(root, 'assets', 'images', entry.name));
-  known.set(createHash('sha256').update(bytes).digest('hex'), entry.name.replace(/\.[^.]+$/, ''));
-}
+// Each blob inlined in the captured page (keyed by the sha256 of its original
+// bytes) has a counterpart in assets/images/. That file is what gets served, so
+// swapping an image is just replacing the file in assets/images/ — site/ never
+// has to be touched. It also lends its name: /img/icon-home.a1b2c3d4.png beats
+// /img/a1b2c3d4.png when you are staring at a network panel.
+const assetFor = {
+  '0086ec16b14d5ae0d4093460105340b19f838d7af52f7f844dc327e81cb12eae': 'logo-noun.png',
+  '729a3bb0c9dce9cb75e63116a11092aabaff74882f886a948d2800e2446e6a10': 'student-profile-photo.jpg',
+  'a97d472ed920c6bb782e56d70577b26ad2522b15450f4b6647d8b46bd5145f05': 'badge-app-store.png',
+  'e5b10dd41486394a3fa0612a21fdc9d8f2b2213ca0d25dceb47e6f87543e164b': 'badge-google-play.png',
+  'aeaa96eb97552f9135e90adb0678a8c64e6cf695f9ba1e4444cb400b16077f8a': 'icon-calendar.png',
+  'f1752d74ed33cde783744f63e2e954220fd2ab796630288ae6609447bd97d8ee': 'icon-refresh.png',
+  'fbabb634ef5225b99b254547ca54bc5946acf7f653d242cddb0c5089eb2e2527': 'icon-logout.png',
+  'b913e43e07a8cd09cd716901fcffa2ed7a5dcd16caece6167421e6dae0bc880c': 'icon-support.png',
+  'f9df7c9235a371770887c8adad7e4749d176e994231145f228183f50c5e94aa1': 'icon-info.png',
+  'df8a901cbd20485a1254691142165a86a05c7dd5e30ba670e9f08b6d983bc12d': 'icon-home.png',
+  '93ab04c1942a2f1d82ccca9f0f02d07cf5df7fefc71df32a3f6875f43f152518': 'icon-menu.png',
+  '049fc2e752b0f978d984ff5e1450da6daa6f1378c7bf808cebee5dce88ed305d': 'icon-mail.png',
+};
 
 await rm(out, { recursive: true, force: true });
 await cp(src, out, { recursive: true });
@@ -55,10 +65,14 @@ const urls = new Map();   // sha -> public url
 let extracted = 0;
 html = html.replaceAll(/data:image\/[a-z]+;base64,([A-Za-z0-9+/=]+)/g, (_m, b64) => {
   extracted++;
-  const bytes = Buffer.from(b64, 'base64');
+  const original = Buffer.from(b64, 'base64');
+  const asset = assetFor[createHash('sha256').update(original).digest('hex')];
+  const assetPath = asset && join(root, 'assets', 'images', asset);
+  const bytes = assetPath && existsSync(assetPath) ? readFileSync(assetPath) : original;
   const sha = createHash('sha256').update(bytes).digest('hex');
   if (!urls.has(sha)) {
-    const file = `${known.get(sha) ?? 'img'}.${sha.slice(0, 8)}.${sniff(bytes)}`;
+    const name = asset ? asset.replace(/\.[^.]+$/, '') : 'img';
+    const file = `${name}.${sha.slice(0, 8)}.${sniff(bytes)}`;
     writes.set(sha, [join(out, 'img', file), bytes]);
     urls.set(sha, `/img/${file}`);
   }
